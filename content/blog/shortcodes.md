@@ -84,6 +84,17 @@ The shortcodes can be customized with different arguments:
     - `newsletter_error_message`: Message displayed to users if subscription fails. Falls back to i18n value "newsletter_error_message".
     - `newsletter_note`: Small text/disclaimer shown below the form (typically mentions privacy policy). Falls back to i18n value "newsletter_note".
   - `sectionId`: Optional. Overrides the default HTML id for the section. If not provided, the default id is used.
+  - `id_suffix`: Optional. Overrides the automatic id suffixing this shortcode uses to avoid duplicate ids when a page renders the newsletter block more than once (e.g. `id_suffix=""` forces the classic unsuffixed ids). See the newsletter section in this README for the full rule.
+
+  **Live demo** (this page also carries the footer's own newsletter block further down, so this is a second instance on the same page — its ids are automatically suffixed `-content` to stay unique, while the footer's instance below keeps its original ids):
+
+  {{< newsletter-section
+      newsletter_title="Try it out"
+      newsletter_placeholder="you@example.com"
+      newsletter_button="Subscribe"
+      form_action="/api/subscribe-shortcodes-demo"
+      form_method="POST"
+  >}}
 
 - `experience-section`:
   - `title`: The title of the experience section.
@@ -173,7 +184,7 @@ The shortcodes can be customized with different arguments:
     - `imgWidth` - Specifies the width for the image.
     - `imgHeight` - Specifies the height for the image.
     - `imgScale` - Specifies the scale used for the image (for example, `0.5` if the high resolution image is double the size of the smaller one) This is only considered if neither imgWidth nor imgHeight is used.
-    - `imgShape` - Optional. Clips the image to a predefined shape. Accepted values: `circle` (circular crop, `aspect-ratio: 1:1`) or `rounded` (softly rounded corners). Omit to keep the default rectangular display. Can also be set via `data/homepage.yaml` under `showcase.image.shape`.
+    - `imgShape` - Optional. Clips the image to a predefined shape. Accepted values: `circle` (circular crop, `aspect-ratio: 1:1`), `oval` (portrait ellipse, 2:3 and at most `20rem` wide; to change that, set `--profile-image-oval-ratio` and `--profile-image-oval-width` in your `custom.css`, for example `.profile-image--oval { --profile-image-oval-ratio: 3 / 4; }`) or `rounded` (softly rounded corners). Omit to keep the default rectangular display. Can also be set via `data/homepage.yaml` under `showcase.image.shape`.
   - **Social Media**:
     - `social_links`: Array of social media platform links to display at the bottom of the showcase. Each item should have a URL and icon property.
   - **Responsive Behavior**:
